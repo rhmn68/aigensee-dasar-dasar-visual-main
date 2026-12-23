@@ -10,7 +10,8 @@ const NARRATION_MUSIC_VOLUME = 0.01;
 export function BackgroundMusic({ view }: { view: string }) {
   const [controlSlot, setControlSlot] = useState<HTMLElement | null>(null);
   useLayoutEffect(() => {
-    setControlSlot(view === 'splash' ? null : document.getElementById('module-music-control'));
+    // Splash dan halaman modul sama-sama menyediakan slot #module-music-control di header.
+    setControlSlot(document.getElementById('module-music-control'));
   }, [view]);
   const audioRef = useRef<HTMLAudioElement>(null);
   const [playing, setPlaying] = useState(false);

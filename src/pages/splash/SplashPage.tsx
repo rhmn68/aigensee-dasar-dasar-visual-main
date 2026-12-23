@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import { MateriId } from '../../types';
 import { allMateris } from '../../data/materiData';
+import { X } from 'lucide-react';
 import { playClick } from '../../utils/audio';
+import { requestCloseSimulation } from '../../utils/embed';
 import logoJenama from '../../assets/logo-jenama-primer.png';
 import gambarBackground from '../../assets/gambar-background.webp';
 import iconWarna from '../../assets/icon-warna.svg';
@@ -112,6 +114,24 @@ export function SplashPage({
             alt="Logo Kemendikdasmen"
             className="h-7 sm:h-10 md:h-14 lg:h-16 2xl:h-28 w-auto object-contain drop-shadow-[0_8px_16px_rgba(56,69,91,0.55)] transition-transform hover:scale-105"
           />
+        </div>
+
+        {/* Kanan atas: tombol musik (di-portal ke slot) dan tombol tutup simulasi */}
+        <div id="splash-top-right-controls" className="module-toolbar flex items-center gap-2 pointer-events-auto -translate-x-[8px] translate-y-[16px]">
+          <span id="module-music-control" className="flex items-center" />
+          <button
+            id="btn-close-simulation"
+            type="button"
+            onClick={() => {
+              playClick();
+              void requestCloseSimulation();
+            }}
+            aria-label="Tutup Simulasi"
+            title="Tutup Simulasi"
+            className="flex items-center justify-center w-[var(--module-button-height)] px-0 border-[#004760] shadow-[3px_3px_0_#00354c] transition-colors cursor-pointer select-none"
+          >
+            <X size={20} strokeWidth={3} aria-hidden="true" />
+          </button>
         </div>
       </header>
 
